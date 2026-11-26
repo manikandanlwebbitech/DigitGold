@@ -1,0 +1,19 @@
+{
+  "extends": "@react-native/typescript-config",
+  "include": [
+    "**/*.ts",
+    "**/*.tsx"
+  ],
+  "exclude": [
+    "**/node_modules",
+    "**/Pods",
+    "artifacts",
+    ".gradle-cache",
+    "android/**/build",
+    "ios/build"
+  ],
+  "compilerOptions": {
+    "strict": true,
+    "noEmit": true
+  }
+}
