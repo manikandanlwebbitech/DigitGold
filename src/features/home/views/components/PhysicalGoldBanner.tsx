@@ -57,6 +57,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     borderWidth: 1,
     borderColor: 'rgba(230, 215, 175, 0.7)',
+    marginBottom: moderateScale(20),
   },
 
   bgImage: {

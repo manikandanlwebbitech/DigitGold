@@ -6,6 +6,46 @@ import React from 'react';
 import ReactTestRenderer from 'react-test-renderer';
 import { InvoicePaymentScreen } from '../src/features/buyGold';
 
+jest.mock('../src/hooks/useGoldRates', () => ({
+  useGoldRates: () => ({
+    rates: {
+      rows: [
+        {
+          goldRate24k: 7850,
+          goldRate22k: 7200,
+          change: 12,
+          isPositive: true,
+          timestamp: '2026-11-20T10:00:00Z',
+        },
+      ],
+    },
+    loading: false,
+    refreshing: false,
+    error: null,
+    refresh: jest.fn(),
+  }),
+}));
+
+jest.mock('../src/shared/hooks/useGoldRates', () => ({
+  useGoldRates: () => ({
+    rates: {
+      rows: [
+        {
+          goldRate24k: 7850,
+          goldRate22k: 7200,
+          change: 12,
+          isPositive: true,
+          timestamp: '2026-11-20T10:00:00Z',
+        },
+      ],
+    },
+    loading: false,
+    refreshing: false,
+    error: null,
+    refresh: jest.fn(),
+  }),
+}));
+
 describe('Invoice & Payment Screen', () => {
   it('renders all elements matching reference design', () => {
     let renderer: any;

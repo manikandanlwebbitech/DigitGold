@@ -284,7 +284,7 @@ export const schemesStyles = StyleSheet.create({
   },
   trustDescription: {
     fontSize: responsiveFontSize(12),
-    color: imperialColors.primaryFixedDim,
+    color: '#FFFFFF',
     lineHeight: 18,
   },
   trustPointsGrid: {

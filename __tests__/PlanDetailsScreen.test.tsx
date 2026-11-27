@@ -8,6 +8,10 @@ import { PlanDetailsScreen } from '../src/features/schemes';
 import { SAVINGS_SCHEMES_LIST } from '../src/features/schemes/models/schemes.model';
 
 describe('Plan Details Screen', () => {
+  const ornamentPlan =
+    SAVINGS_SCHEMES_LIST.find((p) => p.title === 'Monthly Gold Ornaments') ||
+    SAVINGS_SCHEMES_LIST[0];
+
   it('renders all elements matching reference UX/UI design', () => {
     let renderer: any;
     const onStartPlanMock = jest.fn();
@@ -15,7 +19,7 @@ describe('Plan Details Screen', () => {
     ReactTestRenderer.act(() => {
       renderer = ReactTestRenderer.create(
         <PlanDetailsScreen
-          plan={SAVINGS_SCHEMES_LIST[0]}
+          plan={ornamentPlan}
           onBack={jest.fn()}
           onStartPlan={onStartPlanMock}
         />
@@ -28,7 +32,7 @@ describe('Plan Details Screen', () => {
     expect(treeStr).toContain('Plan Details');
 
     // Title & Subtitle & Description
-    expect(treeStr).toContain('Plan 1 - Gold Ornaments');
+    expect(treeStr).toContain('Monthly Gold Ornaments');
     expect(treeStr).toContain('Save ₹7,240 in 2 months');
     expect(treeStr).toContain('A simple and smart plan to buy beautiful gold ornaments');
 
@@ -58,7 +62,7 @@ describe('Plan Details Screen', () => {
     ReactTestRenderer.act(() => {
       renderer = ReactTestRenderer.create(
         <PlanDetailsScreen
-          plan={SAVINGS_SCHEMES_LIST[0]}
+          plan={ornamentPlan}
           onBack={jest.fn()}
           onStartPlan={onStartPlanMock}
         />
@@ -73,5 +77,26 @@ describe('Plan Details Screen', () => {
     });
 
     expect(onStartPlanMock).toHaveBeenCalled();
+  });
+
+  it('renders dynamic plan details for custom scheme types like kavin', () => {
+    const kavinPlan = SAVINGS_SCHEMES_LIST[0];
+    let renderer: any;
+
+    ReactTestRenderer.act(() => {
+      renderer = ReactTestRenderer.create(
+        <PlanDetailsScreen
+          plan={kavinPlan}
+          onBack={jest.fn()}
+          onStartPlan={jest.fn()}
+        />
+      );
+    });
+
+    const treeStr = JSON.stringify(renderer.toJSON());
+    expect(treeStr).toContain('kavin');
+    expect(treeStr).toContain('6 Months');
+    expect(treeStr).toContain('₹2,500');
+    expect(treeStr).toContain('₹15,000');
   });
 });

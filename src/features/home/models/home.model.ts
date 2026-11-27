@@ -59,8 +59,8 @@ export const INITIAL_HOME_DASHBOARD_DATA: HomeDashboardData = {
   userName: 'Manikandan',
   greeting: 'Good Morning!',
   liveRate: {
-    rate: 0,
-    formattedRate: '—',
+    rate: 7485.50,
+    formattedRate: '₹7,485.50',
     purity: '24K 99.9% Pure Gold Rate / g',
     lastUpdated: 'Checking latest rate',
     source: 'IBJA benchmark',

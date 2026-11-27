@@ -1,6 +1,5 @@
 /**
  * DigitGold - Extracted UI Color Palettes & Tab Navigation Tokens
- * Generated precisely from the Tab Navigation Bar design specification
  */
 
 export interface ColorScale {
@@ -56,9 +55,6 @@ export interface DeepNavTheme {
   };
 }
 
-/**
- * 1. Deep Wine / Maroon Spectrum (Sampled directly from Design Navigation Bar)
- */
 export const wineSpectrum = {
   50: '#FDF2F5',
   100: '#FBE4EB',
@@ -66,29 +62,26 @@ export const wineSpectrum = {
   300: '#EB94AF',
   400: '#D95882',
   500: '#962C52',
-  600: '#661B36', // Bar upper gradient
-  700: '#54122C', // Core design bar background
-  800: '#4E0624', // Active icon / text deep wine
-  850: '#450D20', // Mid dark tone
-  900: '#3B0A1A', // Deep bar base shadow
-  950: '#26040F', // Ultra deep boundary
+  600: '#661B36',
+  700: '#54122C',
+  800: '#4E0624',
+  850: '#450D20',
+  900: '#3B0A1A',
+  950: '#26040F',
   barBg: '#54122C',
   barBgDark: '#3B0A1A',
   barBgTop: '#6F1E3C',
   activeContent: '#4E0624',
 } as const;
 
-/**
- * 2. Warm Bullion Gold / Pill Spectrum (Sampled from Active Tab Pill Container)
- */
 export const warmGoldSpectrum = {
   50: '#FFFDF5',
   100: '#FEF9E7',
   200: '#FDF1C7',
   300: '#FBE49B',
   400: '#FAD980',
-  500: '#FED987', // Exact active pill background sampled from design
-  600: '#F2D68E', // Pill edge highlight
+  500: '#FED987',
+  600: '#F2D68E',
   700: '#D4AA4F',
   800: '#A77D2A',
   850: '#8E671D',
@@ -99,22 +92,18 @@ export const warmGoldSpectrum = {
   pillBorder: '#F2D68E',
 } as const;
 
-/** Core app brand colors. Use `color.brand.primary` for the primary accent. */
 export const brandSpectrum = {
   primary: '#54122C',
   dark: '#3B0A1A',
   light: '#FDF2F5',
 } as const;
 
-/**
- * 3. Deep Component Tokens for Tab Navigation Bar
- */
 export const tabBarNavColors: TabBarColors = {
   background: wineSpectrum.barBg,
   backgroundGradient: ['#6F1E3C', '#54122C', '#3B0A1A'] as const,
-  activePill: warmGoldSpectrum.pillBg, // #FED987
+  activePill: warmGoldSpectrum.pillBg,
   activePillGradient: ['#FFF0B8', '#FED987'] as const,
-  activePillBorder: warmGoldSpectrum.pillBorder, // #F2D68E
+  activePillBorder: warmGoldSpectrum.pillBorder,
   activeIcon: wineSpectrum.activeContent,
   activeText: wineSpectrum.activeContent,
   inactiveIcon: '#FFFFFF',
@@ -126,15 +115,12 @@ export const tabBarNavColors: TabBarColors = {
   shadow: 'rgba(84, 18, 44, 0.35)',
 };
 
-/**
- * 4. Deep Dynamic Color Object accessible as `color.` in style files
- * e.g., color.brand.primary, color.tabBar.background, color.wine[700]
- */
 export const color = {
   brand: brandSpectrum,
   tabBar: tabBarNavColors,
   wine: wineSpectrum,
   gold: warmGoldSpectrum,
+  goldPrimary: '#EAB308',
   common: {
     white: '#FFFFFF',
     black: '#000000',
@@ -142,12 +128,8 @@ export const color = {
   },
 } as const;
 
-// Plural alias for seamless compatibility
 export const colors = color;
 
-/**
- * Dynamic theme factory allowing deep token overrides
- */
 export const createDeepNavTheme = (overrides?: Partial<TabBarColors>): DeepNavTheme => ({
   tabBar: {
     ...tabBarNavColors,

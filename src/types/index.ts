@@ -1,7 +1,3 @@
-/**
- * DigitGold - Central Types Barrel Export
- */
-
 export * from './design';
 export * from './theme';
 export * from './components';
@@ -14,6 +10,8 @@ export * from './features/goals';
 export * from './features/history';
 export * from './features/home';
 export * from './features/profile';
+export * from './features/schemes';
+export * from './features/notifications';
 export * from './features/sip';
 export * from './features/flash';
 export * from './features/auth';

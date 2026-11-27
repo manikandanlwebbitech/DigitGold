@@ -51,7 +51,7 @@ export function useOnboardingViewModel({
       const nextIndex = currentIndex + 1;
       scrollRef.current?.scrollTo({
         x: nextIndex * windowWidth,
-        animated: true,
+        animated: false,
       });
       setCurrentIndex(nextIndex);
     } else {

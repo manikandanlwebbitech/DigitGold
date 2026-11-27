@@ -27,10 +27,9 @@ import {
   ActiveSchemeCard,
   PhysicalGoldBanner,
 } from '../components';
+import type { HomeScreenProps } from '../../../../types/features/home';
 
-export interface HomeScreenProps {
-  onNavigate?: (screen: string) => void;
-}
+export type { HomeScreenProps } from '../../../../types/features/home';
 
 export const HomeScreen: React.FC<HomeScreenProps> = ({ onNavigate }) => {
   const {
@@ -57,6 +56,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({ onNavigate }) => {
         source={backgroundImage}
         style={styles.bgImage}
         resizeMode="cover"
+        pointerEvents="none"
       />
 
       <SafeAreaView style={styles.safeArea} edges={['top', 'left', 'right']}>
@@ -65,13 +65,14 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({ onNavigate }) => {
         {/* Persistent Top Header: Hamburger, DigitGold Diamond Logo, Bell, Avatar */}
         <HomeTopHeader
           onMenuPress={() => {}}
-          onNotificationPress={() => {}}
+          onNotificationPress={() => onNavigate?.('Notifications')}
           onProfilePress={() => handleQuickAction('ProfileSettings')}
         />
 
         <ScrollView
           style={{ flex: 1 }}
-          nestedScrollEnabled
+          keyboardShouldPersistTaps="handled"
+          bounces={false}
           contentContainerStyle={styles.scrollContainer}
           showsVerticalScrollIndicator={false}
           refreshControl={
@@ -151,14 +152,14 @@ const styles = StyleSheet.create({
     backgroundColor: 'transparent',
   },
   scrollContainer: {
+    flexGrow: 1,
     paddingHorizontal: spacing.md,
     paddingTop: moderateScale(4),
     paddingBottom: moderateScale(96),
-    gap: moderateScale(11),
   },
   greetingSection: {
     marginTop: moderateScale(6),
-    marginBottom: moderateScale(2),
+    marginBottom: moderateScale(10),
   },
   greetingTitleRow: {
     flexDirection: 'row',

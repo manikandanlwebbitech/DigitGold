@@ -20,7 +20,15 @@ import { FestivalPlansScreen } from '../features/festival/screens/FestivalPlansS
 import { FamilyGoldGroupScreen } from '../features/familyGroup/screens/FamilyGoldGroupScreen';
 import { MemberContributionsScreen } from '../features/familyGroup/screens/MemberContributionsScreen';
 import { GoldHistoryScreen } from '../features/history/screens/GoldHistoryScreen';
-import { ProfileSettingsScreen } from '../features/profile/screens/ProfileSettingsScreen';
+import {
+  ProfileSettingsScreen,
+  EditProfileScreen,
+  KycVerificationScreen,
+  HelpSupportScreen,
+  SecurityScreen,
+  AboutDigitGoldScreen,
+} from '../features/profile';
+import { NotificationsScreen } from '../features/notifications';
 import { RatesScreen } from '../screens/RatesScreen';
 import type { ScreenName, TabKey, PaymentDetails } from './types';
 import type { GoalData } from '../features/goals/components/GoalCard';
@@ -109,7 +117,7 @@ export const MainNavigator: React.FC<MainNavigatorProps> = ({
               gst,
               orderRef: '#SCH-' + Math.floor(10000 + Math.random() * 90000),
               purityText: '24K (99.9% Pure Gold)',
-              planName: plan?.title || 'Plan 1 - Gold Ornaments',
+              planName: plan?.title || 'Monthly Gold Ornaments',
               planType: 'scheme',
               duration: plan?.duration || '2 Months',
               frequency: 'Monthly Auto-Pay (' + (plan?.monthlySavings || `₹${amount.toLocaleString('en-IN')}`) + '/mo)',
@@ -286,6 +294,49 @@ export const MainNavigator: React.FC<MainNavigatorProps> = ({
           onNavigateToScreen={(screen) => navigateTo(screen as ScreenName)}
           onLogout={onLogout}
         />
+      )}
+
+      {/* 15. Edit Profile Screen */}
+      {currentScreen === 'EditProfile' && (
+        <EditProfileScreen
+          onBack={goBack}
+          onSaveSuccess={() => {
+            goBack();
+          }}
+        />
+      )}
+
+      {/* 16. KYC Verification Screen */}
+      {currentScreen === 'KycVerification' && (
+        <KycVerificationScreen
+          onBack={goBack}
+          onVerificationComplete={() => {
+            goBack();
+          }}
+        />
+      )}
+
+      {/* 17. Notifications Screen */}
+      {currentScreen === 'Notifications' && (
+        <NotificationsScreen
+          onBack={goBack}
+          onNavigateToScreen={(screen) => navigateTo(screen as ScreenName)}
+        />
+      )}
+
+      {/* 18. Help & Support Screen */}
+      {currentScreen === 'HelpSupport' && (
+        <HelpSupportScreen onBack={goBack} />
+      )}
+
+      {/* 19. Security & PIN Lock Screen */}
+      {currentScreen === 'Security' && (
+        <SecurityScreen onBack={goBack} />
+      )}
+
+      {/* 20. About DigitGold Screen */}
+      {currentScreen === 'AboutDigitGold' && (
+        <AboutDigitGoldScreen onBack={goBack} />
       )}
     </>
   );

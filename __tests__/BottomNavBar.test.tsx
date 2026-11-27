@@ -3,8 +3,8 @@ import ReactTestRenderer from 'react-test-renderer';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { BottomNavBar } from '../src/components/BottomNavBar';
 import { Icon } from '../src/components/Icon';
-import { color, colors, wineSpectrum, warmGoldSpectrum } from '../src/designs/palettes';
-import { color as plcatestColor, wineSpectrum as plcatestWine } from '../src/designs/plcatest';
+import { color, colors, wineSpectrum, warmGoldSpectrum } from '../src/theme/palettes';
+import { color as plcatestColor, wineSpectrum as plcatestWine } from '../src/theme/palettes';
 import { bottomNavStyles } from '../src/components/BottomNavBar';
 
 const initialMetrics = {

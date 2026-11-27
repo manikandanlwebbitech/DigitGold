@@ -33,6 +33,7 @@ export function useHomeViewModel({ onNavigate }: UseHomeViewModelProps = {}) {
   return {
     userName: data.userName,
     greeting: data.greeting,
+    liveRate: data.liveRate,
     rateRows: rateState.rates?.rows || [],
     portfolio: data.portfolio,
     activeScheme: data.activeScheme,

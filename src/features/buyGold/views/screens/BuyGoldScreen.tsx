@@ -33,17 +33,9 @@ import {
   PaymentSummaryCard,
   AugmontVaultCard,
 } from '../components';
+import type { BuyGoldScreenProps } from '../../../../types/features/buyGold';
 
-export interface BuyGoldScreenProps {
-  onBack?: () => void;
-  onViewRates?: () => void;
-  onProceedToPay?: (details?: {
-    amount: number;
-    grams: number;
-    goldValue?: number;
-    gst?: number;
-  }) => void;
-}
+export type { BuyGoldScreenProps } from '../../../../types/features/buyGold';
 
 export const BuyGoldScreen: React.FC<BuyGoldScreenProps> = ({
   onBack,
@@ -79,6 +71,7 @@ export const BuyGoldScreen: React.FC<BuyGoldScreenProps> = ({
         source={backgroundImage}
         style={styles.bgImage}
         resizeMode="cover"
+        pointerEvents="none"
       />
 
       <SafeAreaView style={styles.safeArea} edges={['top', 'left', 'right']}>
@@ -89,10 +82,11 @@ export const BuyGoldScreen: React.FC<BuyGoldScreenProps> = ({
 
         <ScrollView
           style={{ flex: 1 }}
-          nestedScrollEnabled
+          keyboardShouldPersistTaps="handled"
           contentContainerStyle={styles.scrollContainer}
           showsVerticalScrollIndicator={false}
-          bounces={true}
+          bounces={false}
+          overScrollMode="never"
         >
           {/* 1. Live Gold Rate Pill Banner (Clean, bug-free, beautifully aligned) */}
           <LiveRatePulseBanner
@@ -176,6 +170,7 @@ const styles = StyleSheet.create({
     backgroundColor: 'transparent',
   },
   scrollContainer: {
+    flexGrow: 1,
     paddingHorizontal: moderateScale(16),
     paddingTop: moderateScale(4),
     paddingBottom: moderateScale(90),
@@ -188,11 +183,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     gap: moderateScale(8),
-    shadowColor: '#54122C',
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.2,
-    shadowRadius: 8,
-    elevation: 3,
     marginBottom: moderateScale(14),
   },
   disabledButton: {

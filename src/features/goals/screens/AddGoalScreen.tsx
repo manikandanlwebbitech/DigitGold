@@ -92,6 +92,7 @@ export const AddGoalScreen: React.FC<AddGoalScreenProps> = ({
         source={backgroundImage}
         style={goalsStyles.bgImage}
         resizeMode="cover"
+        pointerEvents="none"
       />
       <View style={[goalsStyles.container, { paddingTop: insets.top }]}>
         <StatusBar barStyle="dark-content" />
@@ -105,17 +106,19 @@ export const AddGoalScreen: React.FC<AddGoalScreenProps> = ({
 
       <ScrollView
         style={{ flex: 1 }}
-        nestedScrollEnabled
+        keyboardShouldPersistTaps="handled"
         showsVerticalScrollIndicator={false}
+        bounces={false}
+        overScrollMode="never"
         contentContainerStyle={{
+          flexGrow: 1,
           paddingHorizontal: moderateScale(20),
           paddingTop: moderateScale(16),
           paddingBottom: insets.bottom + moderateScale(100),
-          gap: moderateScale(18),
         }}
       >
         {/* Step 1: Select Category */}
-        <View>
+        <View style={{ marginBottom: moderateScale(18) }}>
           <Text style={{ fontSize: responsiveFontSize(13), fontWeight: '700', color: colors.slate[800], marginBottom: 8 }}>
             1. Select Category
           </Text>
@@ -161,7 +164,7 @@ export const AddGoalScreen: React.FC<AddGoalScreenProps> = ({
         </View>
 
         {/* Step 2: Goal Name */}
-        <View>
+        <View style={{ marginBottom: moderateScale(18) }}>
           <FormInput
             label="2. Goal Name"
             placeholder="e.g. Wedding Plan, Festival Gold"
@@ -171,7 +174,7 @@ export const AddGoalScreen: React.FC<AddGoalScreenProps> = ({
         </View>
 
         {/* Step 3: Target Amount Mode */}
-        <View>
+        <View style={{ marginBottom: moderateScale(18) }}>
           <Text style={{ fontSize: responsiveFontSize(13), fontWeight: '700', color: colors.slate[800], marginBottom: 8 }}>
             3. Target Amount
           </Text>
@@ -233,7 +236,7 @@ export const AddGoalScreen: React.FC<AddGoalScreenProps> = ({
         </View>
 
         {/* Step 4: Target Timeline */}
-        <View>
+        <View style={{ marginBottom: moderateScale(18) }}>
           <Text style={{ fontSize: responsiveFontSize(13), fontWeight: '700', color: colors.slate[800], marginBottom: 8 }}>
             4. Target Timeline
           </Text>
@@ -261,6 +264,7 @@ export const AddGoalScreen: React.FC<AddGoalScreenProps> = ({
             borderRadius: moderateScale(16),
             padding: moderateScale(16),
             gap: moderateScale(6),
+            marginBottom: moderateScale(18),
           }}
         >
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>

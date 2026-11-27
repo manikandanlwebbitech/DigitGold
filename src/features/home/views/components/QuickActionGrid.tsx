@@ -58,7 +58,7 @@ const styles = StyleSheet.create({
     alignItems: 'stretch',
     justifyContent: 'space-between',
     gap: moderateScale(12),
-    marginVertical: 0,
+    marginBottom: moderateScale(12),
   },
   actionCard: {
     flex: 1,

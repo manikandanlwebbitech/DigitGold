@@ -27,13 +27,10 @@ import { Icon } from '../../../../components/Icon';
 import { AppHeader } from '../../../../components/AppHeader';
 import { color } from '../../../../designs/palettes';
 import { moderateScale, responsiveFontSize } from '../../../../utils/responsive';
-import { SAVINGS_SCHEMES_LIST, GoldSavingsPlan } from '../../models/schemes.model';
+import { SAVINGS_SCHEMES_LIST } from '../../models/schemes.model';
+import type { PlanDetailsScreenProps } from '../../../../types/features/schemes';
 
-export interface PlanDetailsScreenProps {
-  plan?: GoldSavingsPlan;
-  onBack?: () => void;
-  onStartPlan?: (plan: GoldSavingsPlan) => void;
-}
+export type { PlanDetailsScreenProps } from '../../../../types/features/schemes';
 
 export const PlanDetailsScreen: React.FC<PlanDetailsScreenProps> = ({
   plan: propPlan,
@@ -70,6 +67,7 @@ export const PlanDetailsScreen: React.FC<PlanDetailsScreenProps> = ({
         source={backgroundImage}
         style={styles.bgImage}
         resizeMode="cover"
+        pointerEvents="none"
       />
 
       <SafeAreaView style={styles.safeArea} edges={['top', 'left', 'right']}>
@@ -84,10 +82,11 @@ export const PlanDetailsScreen: React.FC<PlanDetailsScreenProps> = ({
 
         <ScrollView
           style={{ flex: 1 }}
-          nestedScrollEnabled
+          keyboardShouldPersistTaps="handled"
           contentContainerStyle={styles.scrollContainer}
           showsVerticalScrollIndicator={false}
-          bounces={true}
+          bounces={false}
+          overScrollMode="never"
         >
           {/* 1. Hero Jewellery Image Card with Popular Badge */}
           <View style={styles.heroCard}>
@@ -211,6 +210,7 @@ const styles = StyleSheet.create({
     backgroundColor: 'transparent',
   },
   scrollContainer: {
+    flexGrow: 1,
     paddingHorizontal: moderateScale(16),
     paddingTop: moderateScale(4),
     paddingBottom: moderateScale(90),
@@ -238,11 +238,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: moderateScale(12),
     paddingVertical: moderateScale(5),
     borderRadius: moderateScale(12),
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.1,
-    shadowRadius: 3,
-    elevation: 2,
   },
   popularBadgeText: {
     fontSize: responsiveFontSize(11.5),
@@ -255,11 +250,6 @@ const styles = StyleSheet.create({
     padding: moderateScale(16),
     borderWidth: 1,
     borderColor: '#F1F5F9',
-    shadowColor: '#54122C',
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.05,
-    shadowRadius: 10,
-    elevation: 2,
     marginBottom: moderateScale(16),
   },
   planTitle: {
@@ -405,11 +395,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     gap: moderateScale(8),
-    shadowColor: '#54122C',
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.25,
-    shadowRadius: 8,
-    elevation: 3,
   },
   ctaButtonText: {
     fontSize: responsiveFontSize(16),

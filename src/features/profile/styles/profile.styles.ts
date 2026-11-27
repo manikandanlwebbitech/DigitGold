@@ -90,6 +90,12 @@ export const profileStyles = StyleSheet.create({
     color: '#64748B',
     marginTop: moderateScale(3),
   },
+  userEmail: {
+    fontSize: responsiveFontSize(13),
+    fontWeight: '400',
+    color: '#64748B',
+    marginTop: moderateScale(2),
+  },
 
   // Gold Holding Card (Exact Reference Matching)
   goldHoldingCard: {

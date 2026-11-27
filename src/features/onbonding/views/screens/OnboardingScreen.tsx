@@ -23,6 +23,9 @@ import { useTheme } from '../../../../theme/ThemeContext';
 import { moderateScale } from '../../../../utils/responsive';
 import { Button } from '../../../../components/Button';
 import { useOnboardingViewModel } from '../../viewmodels/useOnboardingViewModel';
+import type { OnboardingScreenProps } from '../../../../types/features/onbonding';
+
+export type { OnboardingScreenProps } from '../../../../types/features/onbonding';
 import {
   onbondingStyles,
   ONBOARDING_PURPLE_PRIMARY,
@@ -35,13 +38,6 @@ import {
   OnboardingTrustFootnote,
   OnboardingSlide,
 } from '../components';
-
-export interface OnboardingScreenProps {
-  onGetStarted?: () => void;
-  onSkip?: () => void;
-  onLogin?: () => void;
-  onSignUp?: () => void;
-}
 
 export const OnboardingScreen: React.FC<OnboardingScreenProps> = ({
   onGetStarted,

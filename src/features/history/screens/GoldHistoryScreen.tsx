@@ -46,6 +46,7 @@ export const GoldHistoryScreen: React.FC<GoldHistoryScreenProps> = ({
         source={backgroundImage}
         style={historyStyles.bgImage}
         resizeMode="cover"
+        pointerEvents="none"
       />
       <View style={[historyStyles.container, { paddingTop: insets.top }]}>
         <StatusBar barStyle="dark-content" />
@@ -55,14 +56,17 @@ export const GoldHistoryScreen: React.FC<GoldHistoryScreenProps> = ({
 
       <ScrollView
         style={{ flex: 1 }}
-        nestedScrollEnabled
+        keyboardShouldPersistTaps="handled"
         showsVerticalScrollIndicator={false}
-        bounces={true}
+        bounces={false}
         overScrollMode="never"
         scrollEventThrottle={16}
         contentContainerStyle={[
           historyStyles.scrollContent,
-          { paddingBottom: insets.bottom + moderateScale(90) },
+          {
+            flexGrow: 1,
+            paddingBottom: insets.bottom + moderateScale(90),
+          },
         ]}
       >
         {/* Category Filter Tabs */}

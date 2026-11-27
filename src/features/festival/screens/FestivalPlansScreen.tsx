@@ -30,6 +30,7 @@ export const FestivalPlansScreen: React.FC<FestivalPlansScreenProps> = ({
         source={backgroundImage}
         style={festivalStyles.bgImage}
         resizeMode="cover"
+        pointerEvents="none"
       />
       <View style={festivalStyles.container}>
         <StatusBar barStyle="light-content" />
@@ -56,12 +57,15 @@ export const FestivalPlansScreen: React.FC<FestivalPlansScreenProps> = ({
       <View style={festivalStyles.sheetContainer}>
         <ScrollView
           style={{ flex: 1 }}
-          nestedScrollEnabled
+          keyboardShouldPersistTaps="handled"
           showsVerticalScrollIndicator={false}
-          bounces={true}
+          bounces={false}
           overScrollMode="never"
           scrollEventThrottle={16}
-          contentContainerStyle={{ paddingBottom: insets.bottom + moderateScale(100) }}
+          contentContainerStyle={{
+            flexGrow: 1,
+            paddingBottom: insets.bottom + moderateScale(100),
+          }}
         >
           {/* Progress Section */}
           <View style={{ marginBottom: moderateScale(16) }}>

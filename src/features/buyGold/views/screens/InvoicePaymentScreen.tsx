@@ -28,19 +28,14 @@ import { AppHeader } from '../../../../components/AppHeader';
 import { color } from '../../../../designs/palettes';
 import { moderateScale, responsiveFontSize } from '../../../../utils/responsive';
 import { useGoldRates } from '../../../../hooks/useGoldRates';
-import type { PaymentDetails } from '../../../../navigation/types';
+import type { InvoicePaymentScreenProps } from '../../../../types/features/buyGold';
+export type { InvoicePaymentScreenProps } from '../../../../types/features/buyGold';
 import {
   LiveRatePulseBanner,
   InvoiceBreakdownCard,
   PaymentMethodSelectorCard,
   PaymentMethodType,
 } from '../components';
-
-export interface InvoicePaymentScreenProps {
-  onBack?: () => void;
-  onPaySuccess?: () => void;
-  orderDetails?: PaymentDetails;
-}
 
 export const InvoicePaymentScreen: React.FC<InvoicePaymentScreenProps> = ({
   onBack,
@@ -83,6 +78,7 @@ export const InvoicePaymentScreen: React.FC<InvoicePaymentScreenProps> = ({
         source={backgroundImage}
         style={styles.bgImage}
         resizeMode="cover"
+        pointerEvents="none"
       />
 
       <SafeAreaView style={styles.safeArea} edges={['top', 'left', 'right']}>
@@ -97,10 +93,11 @@ export const InvoicePaymentScreen: React.FC<InvoicePaymentScreenProps> = ({
 
         <ScrollView
           style={{ flex: 1 }}
-          nestedScrollEnabled
+          keyboardShouldPersistTaps="handled"
           contentContainerStyle={styles.scrollContainer}
           showsVerticalScrollIndicator={false}
-          bounces={true}
+          bounces={false}
+          overScrollMode="never"
         >
           {/* 1. Live Gold Rate Pill Banner */}
           <LiveRatePulseBanner
@@ -191,6 +188,7 @@ const styles = StyleSheet.create({
     backgroundColor: 'transparent',
   },
   scrollContainer: {
+    flexGrow: 1,
     paddingHorizontal: moderateScale(16),
     paddingTop: moderateScale(4),
     paddingBottom: moderateScale(90),
@@ -215,11 +213,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     gap: moderateScale(8),
-    shadowColor: '#54122C',
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.25,
-    shadowRadius: 8,
-    elevation: 3,
     marginBottom: moderateScale(14),
   },
   payButtonText: {

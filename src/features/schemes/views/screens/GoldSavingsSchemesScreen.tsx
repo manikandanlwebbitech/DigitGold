@@ -1,8 +1,9 @@
 /**
  * DigitGold - Gold Savings Schemes Screen (MVVM - View Layer)
  * Connects Schemes ViewModel to presentation components
- * Supports "All Plans" and "Active Plans" tabs, removes plan calculator,
- * and fixes bottom safe area padding gap.
+ * Displays active scheme types fetched from GET {{baseUrl}}/scheme-types API.
+ * Supports "All Plans" and "Active Plans" tabs, pull-to-refresh,
+ * and seamless navigation to Plan Details.
  */
 
 import React from 'react';
@@ -14,6 +15,8 @@ import {
   StatusBar,
   Image,
   StyleSheet,
+  RefreshControl,
+  ActivityIndicator,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { backgroundImage } from '../../../../assets';
@@ -29,15 +32,9 @@ import {
   SchemesTrustCard,
   ActivePlanCard,
 } from '../components';
-import type { GoldSavingsPlan, ActivePlan } from '../../models/schemes.model';
+import type { GoldSavingsSchemesScreenProps } from '../../../../types/features/schemes';
 
-export interface GoldSavingsSchemesScreenProps {
-  onBack?: () => void;
-  onViewRates?: () => void;
-  onSelectPlan?: (plan: GoldSavingsPlan) => void;
-  onStartScheme?: () => void;
-  onActivePlanPay?: (plan: ActivePlan) => void;
-}
+export type { GoldSavingsSchemesScreenProps } from '../../../../types/features/schemes';
 
 export const GoldSavingsSchemesScreen: React.FC<GoldSavingsSchemesScreenProps> = ({
   onBack,
@@ -56,6 +53,9 @@ export const GoldSavingsSchemesScreen: React.FC<GoldSavingsSchemesScreenProps> =
     isRateLoading,
     isRateOffline,
     rateDate,
+    isPlansLoading,
+    plansError,
+    refreshPlans,
     handlePlanPress,
     handleStart,
     handleActivePlanPay,
@@ -68,6 +68,7 @@ export const GoldSavingsSchemesScreen: React.FC<GoldSavingsSchemesScreenProps> =
         source={backgroundImage}
         style={styles.bgImage}
         resizeMode="cover"
+        pointerEvents="none"
       />
       {/* edges top, left, right prevents extra white bottom gap above Bottom Navigation Bar */}
       <SafeAreaView style={styles.safeArea} edges={['top', 'left', 'right']}>
@@ -78,10 +79,20 @@ export const GoldSavingsSchemesScreen: React.FC<GoldSavingsSchemesScreenProps> =
 
         <ScrollView
           style={{ flex: 1 }}
-          nestedScrollEnabled
+          keyboardShouldPersistTaps="handled"
           contentContainerStyle={styles.scrollContainer}
           showsVerticalScrollIndicator={false}
-          bounces={true}
+          bounces={false}
+          refreshControl={
+            <RefreshControl
+              refreshing={isPlansLoading}
+              onRefresh={() => {
+                refreshPlans();
+              }}
+              tintColor={color.brand.primary}
+              colors={[color.brand.primary]}
+            />
+          }
         >
           {/* Live Market Ticker & Assurance Sub-bar */}
           <SchemesRateTicker
@@ -137,13 +148,33 @@ export const GoldSavingsSchemesScreen: React.FC<GoldSavingsSchemesScreenProps> =
             <>
               {/* Savings Schemes List */}
               <View style={styles.schemesListWrapper}>
-                {plans.map((plan) => (
-                  <SchemeCardItem
-                    key={plan.id}
-                    plan={plan}
-                    onPress={handlePlanPress}
-                  />
-                ))}
+                {isPlansLoading && plans.length === 0 ? (
+                  <View style={styles.loadingContainer}>
+                    <ActivityIndicator size="large" color={color.brand.primary} />
+                    <Text style={styles.loadingText}>Loading scheme types...</Text>
+                  </View>
+                ) : plans.length > 0 ? (
+                  plans.map((plan) => (
+                    <SchemeCardItem
+                      key={plan.id}
+                      plan={plan}
+                      onPress={handlePlanPress}
+                    />
+                  ))
+                ) : (
+                  <View style={styles.emptyCard}>
+                    <Text style={styles.emptyTitle}>No Scheme Types Available</Text>
+                    <Text style={styles.emptySubtitle}>
+                      {plansError || 'Unable to load scheme types at this time.'}
+                    </Text>
+                    <TouchableOpacity
+                      style={styles.exploreButton}
+                      onPress={refreshPlans}
+                    >
+                      <Text style={styles.exploreButtonText}>Retry</Text>
+                    </TouchableOpacity>
+                  </View>
+                )}
               </View>
 
               {/* Value Proposition Trust Card */}
@@ -178,9 +209,15 @@ export const GoldSavingsSchemesScreen: React.FC<GoldSavingsSchemesScreenProps> =
                       }
                     }}
                     onPress={(p) => {
-                      const matched = plans.find((pl) => pl.id === p.planId);
+                      const matched = plans.find(
+                        (pl) =>
+                          pl.id === p.planId ||
+                          pl.title.toLowerCase().includes(p.title.toLowerCase())
+                      );
                       if (matched) {
                         handlePlanPress(matched);
+                      } else if (plans.length > 0) {
+                        handlePlanPress(plans[0]);
                       }
                     }}
                   />
@@ -227,6 +264,7 @@ const styles = StyleSheet.create({
     backgroundColor: 'transparent',
   },
   scrollContainer: {
+    flexGrow: 1,
     paddingHorizontal: moderateScale(16),
     paddingTop: moderateScale(4),
     paddingBottom: moderateScale(90),
@@ -249,11 +287,6 @@ const styles = StyleSheet.create({
   },
   tabButtonActive: {
     backgroundColor: color.brand.primary,
-    shadowColor: '#54122C',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.15,
-    shadowRadius: 4,
-    elevation: 2,
   },
   tabText: {
     fontSize: responsiveFontSize(13),
@@ -267,6 +300,17 @@ const styles = StyleSheet.create({
   schemesListWrapper: {
     gap: moderateScale(10),
     marginBottom: moderateScale(16),
+  },
+  loadingContainer: {
+    paddingVertical: moderateScale(40),
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  loadingText: {
+    marginTop: moderateScale(12),
+    fontSize: responsiveFontSize(13),
+    color: '#701A3A',
+    fontWeight: '600',
   },
   activePlansWrapper: {
     marginBottom: moderateScale(16),

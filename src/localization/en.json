@@ -1,0 +1,35 @@
+{
+  "common": {
+    "appName": "DigitGold",
+    "continue": "Continue",
+    "submit": "Submit",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "back": "Back",
+    "save": "Save",
+    "retry": "Retry",
+    "loading": "Loading...",
+    "viewAll": "View All"
+  },
+  "auth": {
+    "welcome": "Welcome to DigitGold",
+    "login": "Login",
+    "register": "Register",
+    "phonePlaceholder": "Enter mobile number",
+    "otpTitle": "OTP Verification",
+    "otpSubtitle": "Enter 6-digit code sent to your mobile",
+    "resendOtp": "Resend OTP"
+  },
+  "schemes": {
+    "title": "Gold Savings Schemes",
+    "allPlans": "All Plans",
+    "activePlans": "Active Plans",
+    "startScheme": "Start Gold Scheme Today",
+    "planDetails": "Plan Details"
+  },
+  "gold": {
+    "liveRate": "Live 24K Gold Rate",
+    "buyGold": "Buy 24K Gold",
+    "instantCredit": "Instant Safe Vault Credit"
+  }
+}

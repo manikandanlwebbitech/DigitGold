@@ -5,7 +5,7 @@
 
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { TextInput } from 'react-native';
-import { useSafeAppDispatch, useSafeAppSelector } from '../../../app/hook';
+import { useSafeAppDispatch, useSafeAppSelector } from '../../../app/store';
 import { verifyOtpThunk, resendOtpThunk } from '../store';
 
 export interface UseOtpViewModelProps {
@@ -113,4 +113,6 @@ export const useOtpViewModel = ({
   };
 };
 
+export const useOTPViewModel = useOtpViewModel;
+export type UseOTPViewModelProps = UseOtpViewModelProps;
 export default useOtpViewModel;

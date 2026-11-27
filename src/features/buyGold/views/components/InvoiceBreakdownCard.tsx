@@ -183,11 +183,6 @@ const styles = StyleSheet.create({
     paddingBottom: moderateScale(14),
     borderWidth: 1,
     borderColor: '#F1F5F9',
-    shadowColor: '#54122C',
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.05,
-    shadowRadius: 10,
-    elevation: 2,
     marginBottom: moderateScale(14),
   },
   headerRow: {

@@ -25,17 +25,14 @@ import { AppImages, backgroundImage } from '../../../../assets';
 import { moderateScale } from '../../../../utils/responsive';
 import { Button } from '../../../../components/Button';
 import { useWelcomeViewModel } from '../../viewmodels/useWelcomeViewModel';
+import type { WelcomeScreenProps } from '../../../../types/features/auth';
+
+export type { WelcomeScreenProps } from '../../../../types/features/auth';
 import { CurvedArchDivider } from '../components/CurvedArchDivider';
 import {
   welcomeStyles,
   WELCOME_PRIMARY_PLUM,
 } from '../styles/welcome.styles';
-
-export interface WelcomeScreenProps {
-  onLogin?: () => void;
-  onSignUp?: () => void;
-  onBack?: () => void;
-}
 
 export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
   onLogin,
@@ -66,6 +63,7 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
         source={backgroundImage}
         style={welcomeStyles.bgImage}
         resizeMode="cover"
+        pointerEvents="none"
       />
       <StatusBar barStyle="light-content" />
 

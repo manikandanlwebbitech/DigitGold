@@ -80,6 +80,7 @@ export const MyGoalsScreen: React.FC<MyGoalsScreenProps> = ({
         source={backgroundImage}
         style={goalsStyles.bgImage}
         resizeMode="cover"
+        pointerEvents="none"
       />
       <View style={[goalsStyles.container, { paddingTop: insets.top }]}>
         <StatusBar barStyle="dark-content" />
@@ -104,17 +105,20 @@ export const MyGoalsScreen: React.FC<MyGoalsScreenProps> = ({
         />
       </View>
 
-      {/* Goals List with Smooth Bounce Scroll */}
+      {/* Goals List */}
       <ScrollView
         style={{ flex: 1 }}
-        nestedScrollEnabled
+        keyboardShouldPersistTaps="handled"
         showsVerticalScrollIndicator={false}
-        bounces={true}
+        bounces={false}
         overScrollMode="never"
         scrollEventThrottle={16}
         contentContainerStyle={[
           goalsStyles.scrollContent,
-          { paddingBottom: insets.bottom + moderateScale(90) },
+          {
+            flexGrow: 1,
+            paddingBottom: insets.bottom + moderateScale(90),
+          },
         ]}
       >
         {filteredGoals.length === 0 ? (

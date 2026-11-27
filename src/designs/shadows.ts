@@ -1,2 +1,3 @@
-/** Shadow tokens are disabled. */
-export const shadows = {} as const;
+export { imperialShadows } from '../theme/colors';
+export const shadows = {};
+export default shadows;

@@ -133,6 +133,7 @@ const styles = StyleSheet.create({
     borderRadius: radii.xl,
     padding: 0,
     marginVertical: 0,
+    marginBottom: moderateScale(12),
     borderWidth: 1,
     borderColor: 'rgba(255, 215, 0, 0.25)',
     overflow: 'hidden',

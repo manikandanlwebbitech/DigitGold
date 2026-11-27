@@ -126,6 +126,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
         source={backgroundImage}
         style={authStyles.bgImage}
         resizeMode="cover"
+        pointerEvents="none"
       />
       <SafeAreaView
         style={[
@@ -144,17 +145,18 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
         >
           <ScrollView
             style={{ flex: 1 }}
-            nestedScrollEnabled
+            keyboardShouldPersistTaps="handled"
             contentContainerStyle={[
               authStyles.scrollContent,
               {
+                flexGrow: 1,
                 paddingBottom: insets.bottom > 0 ? insets.bottom + 8 : verticalScale(16),
                 justifyContent: 'space-between',
               },
             ]}
             showsVerticalScrollIndicator={false}
-            keyboardShouldPersistTaps="handled"
             bounces={false}
+            overScrollMode="never"
           >
             {/* Top Brand Header with Logo & DigitGold Title */}
             <View style={authStyles.topSection}>

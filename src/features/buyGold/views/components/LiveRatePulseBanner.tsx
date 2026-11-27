@@ -54,11 +54,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: moderateScale(14),
     marginBottom: moderateScale(14),
     alignSelf: 'stretch',
-    shadowColor: '#CA8A04',
-    shadowOffset: { width: 0, height: 1 },
-    shadowOpacity: 0.05,
-    shadowRadius: 4,
-    elevation: 1,
   },
   contentRow: { flexDirection: 'row', alignItems: 'center', gap: moderateScale(8) },
   dotWrapper: {

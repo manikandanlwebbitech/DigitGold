@@ -10,7 +10,7 @@ import type {
   TypographyType,
   RadiiType,
 } from './design';
-import type { ColorThemeName } from '../designs/colors';
+import type { ColorThemeName } from '../theme/colors';
 
 export type ThemeMode = 'light' | 'dark';
 export type { ColorThemeName };

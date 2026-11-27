@@ -7,6 +7,48 @@ import ReactTestRenderer from 'react-test-renderer';
 import { useBuyGoldViewModel } from '../src/features/buyGold/viewmodels/useBuyGoldViewModel';
 import { BuyGoldScreen } from '../src/features/buyGold';
 
+jest.mock('../src/hooks/useGoldRates', () => ({
+  useGoldRates: () => ({
+    rates: {
+      rows: [
+        {
+          goldRate24k: 7850,
+          goldRate22k: 7200,
+          change: 12,
+          isPositive: true,
+          timestamp: '2026-11-20T10:00:00Z',
+        },
+      ],
+    },
+    loading: false,
+    refreshing: false,
+    offline: false,
+    error: null,
+    refresh: jest.fn(),
+  }),
+}));
+
+jest.mock('../src/shared/hooks/useGoldRates', () => ({
+  useGoldRates: () => ({
+    rates: {
+      rows: [
+        {
+          goldRate24k: 7850,
+          goldRate22k: 7200,
+          change: 12,
+          isPositive: true,
+          timestamp: '2026-11-20T10:00:00Z',
+        },
+      ],
+    },
+    loading: false,
+    refreshing: false,
+    offline: false,
+    error: null,
+    refresh: jest.fn(),
+  }),
+}));
+
 describe('Buy Gold Feature MVVM', () => {
   it('initializes with default ₹1,000 preset and calculates grams correctly', () => {
     let vm: any;

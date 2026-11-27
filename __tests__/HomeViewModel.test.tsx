@@ -7,6 +7,28 @@ import ReactTestRenderer from 'react-test-renderer';
 import { useHomeViewModel } from '../src/features/home/viewmodels/useHomeViewModel';
 import { HomeScreen } from '../src/features/home';
 
+jest.mock('../src/hooks/useGoldRates', () => ({
+  useGoldRates: () => ({
+    rates: null,
+    loading: false,
+    refreshing: false,
+    offline: false,
+    error: null,
+    refresh: jest.fn(),
+  }),
+}));
+
+jest.mock('../src/shared/hooks/useGoldRates', () => ({
+  useGoldRates: () => ({
+    rates: null,
+    loading: false,
+    refreshing: false,
+    offline: false,
+    error: null,
+    refresh: jest.fn(),
+  }),
+}));
+
 describe('Home Feature MVVM', () => {
   it('initializes ViewModel with correct defaults', () => {
     let vm: any;

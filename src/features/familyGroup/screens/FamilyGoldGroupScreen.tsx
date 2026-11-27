@@ -42,6 +42,7 @@ export const FamilyGoldGroupScreen: React.FC<FamilyGoldGroupScreenProps> = ({
         source={backgroundImage}
         style={familyGroupStyles.bgImage}
         resizeMode="cover"
+        pointerEvents="none"
       />
       <View style={[familyGroupStyles.container, { paddingTop: insets.top }]}>
         <StatusBar barStyle="dark-content" />
@@ -55,14 +56,17 @@ export const FamilyGoldGroupScreen: React.FC<FamilyGoldGroupScreenProps> = ({
 
       <ScrollView
         style={{ flex: 1 }}
-        nestedScrollEnabled
+        keyboardShouldPersistTaps="handled"
         showsVerticalScrollIndicator={false}
-        bounces={true}
+        bounces={false}
         overScrollMode="never"
         scrollEventThrottle={16}
         contentContainerStyle={[
           familyGroupStyles.scrollContent,
-          { paddingBottom: insets.bottom + moderateScale(90) },
+          {
+            flexGrow: 1,
+            paddingBottom: insets.bottom + moderateScale(90),
+          },
         ]}
       >
         {/* Family Hero Avatar & Title */}

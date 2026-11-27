@@ -1,12 +1,2 @@
-/**
- * DigitGold - Centralized API Endpoints
- * Endpoint paths are relative to the .env configured API base URL.
- */
-
-export const ENDPOINTS = {
-  AUTH: {
-    LOGIN: '/login',
-  },
-};
-
-export default ENDPOINTS;
+export * from '../core/api/endpoints';
+export { default } from '../core/api/endpoints';

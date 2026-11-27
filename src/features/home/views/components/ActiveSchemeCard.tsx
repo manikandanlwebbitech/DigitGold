@@ -74,6 +74,7 @@ const styles = StyleSheet.create({
     borderRadius: radii.xl,
     padding: moderateScale(13),
     marginVertical: 0,
+    marginBottom: moderateScale(12),
     borderWidth: 1,
     borderColor: 'rgba(230, 225, 215, 0.7)',
   },

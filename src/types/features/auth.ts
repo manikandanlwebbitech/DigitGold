@@ -49,3 +49,9 @@ export interface OtpVerificationScreenProps {
   onBack: () => void;
   onResendOtp?: () => void;
 }
+
+export interface WelcomeScreenProps {
+  onLogin?: () => void;
+  onSignUp?: () => void;
+  onBack?: () => void;
+}

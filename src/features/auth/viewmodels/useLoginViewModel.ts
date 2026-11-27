@@ -4,7 +4,7 @@
  */
 
 import { useState, useCallback } from 'react';
-import { useSafeAppDispatch, useSafeAppSelector } from '../../../app/hook';
+import { useSafeAppDispatch, useSafeAppSelector } from '../../../app/store';
 import { sendOtpThunk, setMobileNumber as setReduxMobile } from '../store';
 
 export interface UseLoginViewModelProps {

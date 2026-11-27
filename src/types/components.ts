@@ -21,6 +21,8 @@ export type IconName =
   | 'back'
   | 'forward'
   | 'chevronRight'
+  | 'chevronDown'
+  | 'chevronUp'
   | 'plus'
   | 'minus'
   | 'calendar'
@@ -78,7 +80,14 @@ export type IconName =
   | 'box'
   | 'menu'
   | 'barChart'
-  | 'chart';
+  | 'chart'
+  | 'camera'
+  | 'creditCard'
+  | 'upload'
+  | 'fileText'
+  | 'mail'
+  | 'eye'
+  | 'eyeOff';
 
 export interface IconProps {
   name: IconName;

@@ -97,9 +97,11 @@ export const RatesScreen: React.FC<RatesScreenProps> = ({ onBack }) => {
 
       <ScrollView
         style={{ flex: 1 }}
-        nestedScrollEnabled
+        keyboardShouldPersistTaps="handled"
         contentContainerStyle={styles.scrollContent}
         showsVerticalScrollIndicator={false}
+        bounces={false}
+        overScrollMode="never"
         refreshControl={
           <RefreshControl
             refreshing={refreshing}
@@ -219,7 +221,7 @@ const styles = StyleSheet.create({
   headerTitle: { color: '#35101F', fontSize: 20, fontWeight: '800' },
   headerDate: { color: '#6A1737', fontSize: 14, fontWeight: '700', marginTop: 2 },
   updatedText: { color: '#737373', fontSize: 11, marginTop: 3 },
-  scrollContent: { padding: 16, paddingBottom: 32 },
+  scrollContent: { flexGrow: 1, padding: 16, paddingBottom: 32 },
   outdatedBanner: { padding: 10, borderRadius: 10, backgroundColor: '#FEF3C7', marginBottom: 12 },
   outdatedText: { color: '#92400E', fontWeight: '700', fontSize: 12 },
   offlineBanner: { padding: 10, borderRadius: 10, backgroundColor: '#E0F2FE', marginBottom: 12 },

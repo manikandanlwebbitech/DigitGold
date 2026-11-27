@@ -40,6 +40,7 @@ export const MemberContributionsScreen: React.FC<MemberContributionsScreenProps>
         source={backgroundImage}
         style={familyGroupStyles.bgImage}
         resizeMode="cover"
+        pointerEvents="none"
       />
       <View style={[familyGroupStyles.container, { paddingTop: insets.top }]}>
         <StatusBar barStyle="dark-content" />
@@ -49,12 +50,13 @@ export const MemberContributionsScreen: React.FC<MemberContributionsScreenProps>
 
       <ScrollView
         style={{ flex: 1 }}
-        nestedScrollEnabled
+        keyboardShouldPersistTaps="handled"
         showsVerticalScrollIndicator={false}
-        bounces={true}
+        bounces={false}
         overScrollMode="never"
         scrollEventThrottle={16}
         contentContainerStyle={{
+          flexGrow: 1,
           paddingHorizontal: moderateScale(20),
           paddingTop: moderateScale(12),
           paddingBottom: insets.bottom + moderateScale(90),

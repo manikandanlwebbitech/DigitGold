@@ -34,5 +34,5 @@ export interface QuickActionGridProps {
 }
 
 export interface HomeScreenProps {
-  onNavigate: (screenName: string) => void;
+  onNavigate?: (screenName: string) => void;
 }

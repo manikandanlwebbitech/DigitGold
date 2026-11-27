@@ -60,6 +60,7 @@ export const OtpVerificationScreen: React.FC<OtpVerificationScreenProps> = ({
         source={backgroundImage}
         style={authStyles.bgImage}
         resizeMode="cover"
+        pointerEvents="none"
       />
       <SafeAreaView
         style={[
@@ -76,14 +77,17 @@ export const OtpVerificationScreen: React.FC<OtpVerificationScreenProps> = ({
       >
         <ScrollView
           style={{ flex: 1 }}
-          nestedScrollEnabled
+          keyboardShouldPersistTaps="handled"
           contentContainerStyle={[
             authStyles.scrollContent,
-            { paddingBottom: insets.bottom > 0 ? insets.bottom + 8 : verticalScale(16) },
+            {
+              flexGrow: 1,
+              paddingBottom: insets.bottom > 0 ? insets.bottom + 8 : verticalScale(16),
+            },
           ]}
           showsVerticalScrollIndicator={false}
-          keyboardShouldPersistTaps="handled"
           bounces={false}
+          overScrollMode="never"
         >
           <View style={authStyles.innerContainer}>
             {/* Header with Back Button */}

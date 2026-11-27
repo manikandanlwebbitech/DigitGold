@@ -33,7 +33,7 @@ import {
 } from '../components';
 import { authStyles } from '../../styles/auth.styles';
 import { device, verticalScale, moderateScale, responsiveFontSize } from '../../../../utils/responsive';
-import { useSafeAppDispatch } from '../../../../app/hook';
+import { useSafeAppDispatch } from '../../../../app/store';
 import { registerThunk } from '../../store';
 import { storage } from '../../../../services/storage/storage';
 import { secureToken } from '../../../../services/storage/secureToken';
@@ -143,6 +143,7 @@ export const RegisterScreen: React.FC<RegisterScreenProps> = ({
         source={backgroundImage}
         style={authStyles.bgImage}
         resizeMode="cover"
+        pointerEvents="none"
       />
       <SafeAreaView
         style={[authStyles.safeArea, { backgroundColor: 'transparent' }]}
@@ -158,17 +159,18 @@ export const RegisterScreen: React.FC<RegisterScreenProps> = ({
           >
             <ScrollView
               style={{ flex: 1 }}
-              nestedScrollEnabled
+              keyboardShouldPersistTaps="handled"
               contentContainerStyle={[
                 authStyles.scrollContent,
                 {
+                  flexGrow: 1,
                   paddingBottom: insets.bottom > 0 ? insets.bottom + 8 : verticalScale(16),
                   justifyContent: 'space-between',
                 },
               ]}
               showsVerticalScrollIndicator={false}
-              keyboardShouldPersistTaps="handled"
               bounces={false}
+              overScrollMode="never"
             >
               {/* Top Section with DigitGold Logo */}
               <View style={authStyles.topSection}>

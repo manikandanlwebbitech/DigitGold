@@ -39,6 +39,7 @@ export const WeddingPlanDetailScreen: React.FC<WeddingPlanDetailScreenProps> = (
         source={backgroundImage}
         style={goalsStyles.bgImage}
         resizeMode="cover"
+        pointerEvents="none"
       />
       <View style={goalsStyles.container}>
         <StatusBar barStyle="light-content" />
@@ -69,12 +70,15 @@ export const WeddingPlanDetailScreen: React.FC<WeddingPlanDetailScreenProps> = (
       <View style={goalsStyles.detailSheetCard}>
         <ScrollView
           style={{ flex: 1 }}
-          nestedScrollEnabled
+          keyboardShouldPersistTaps="handled"
           showsVerticalScrollIndicator={false}
-          bounces={true}
+          bounces={false}
           overScrollMode="never"
           scrollEventThrottle={16}
-          contentContainerStyle={{ paddingBottom: insets.bottom + moderateScale(100) }}
+          contentContainerStyle={{
+            flexGrow: 1,
+            paddingBottom: insets.bottom + moderateScale(100),
+          }}
         >
           {/* Progress Section */}
           <View style={{ marginBottom: moderateScale(20) }}>

@@ -13,10 +13,10 @@ export const goldSipStyles = StyleSheet.create({
     backgroundColor: colors.surface.background,
   },
   scrollContent: {
+    flexGrow: 1,
     paddingHorizontal: spacing.xl,
     paddingTop: spacing.md,
     paddingBottom: 110,
-    gap: spacing.lg,
   },
 
   // SIP Hero Banner

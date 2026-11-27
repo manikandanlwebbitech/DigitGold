@@ -29,16 +29,9 @@ import {
   AutoDebitDateCard,
   ProjectionCalculatorCard,
 } from '../components';
-import type { SipFrequency } from '../../models/goldSip.model';
+import type { GoldSipScreenProps } from '../../../../types/features/sip';
 
-export interface GoldSipScreenProps {
-  onBack?: () => void;
-  onStartSip?: (details?: {
-    amount: number;
-    frequency: SipFrequency;
-    cycleDate: string;
-  }) => void;
-}
+export type { GoldSipScreenProps } from '../../../../types/features/sip';
 
 export const GoldSipScreen: React.FC<GoldSipScreenProps> = ({
   onBack,
@@ -66,6 +59,7 @@ export const GoldSipScreen: React.FC<GoldSipScreenProps> = ({
         source={backgroundImage}
         style={goldSipStyles.bgImage}
         resizeMode="cover"
+        pointerEvents="none"
       />
       <SafeAreaView style={goldSipStyles.safeArea}>
         <StatusBar barStyle="dark-content" />
@@ -75,9 +69,11 @@ export const GoldSipScreen: React.FC<GoldSipScreenProps> = ({
 
         <ScrollView
           style={{ flex: 1 }}
-          nestedScrollEnabled
+          keyboardShouldPersistTaps="handled"
           contentContainerStyle={goldSipStyles.scrollContainer}
           showsVerticalScrollIndicator={false}
+          bounces={false}
+          overScrollMode="never"
         >
           {/* Live Rate Indicator Sub Badge */}
           <LiveRateSubBadge rate={liveRate} />

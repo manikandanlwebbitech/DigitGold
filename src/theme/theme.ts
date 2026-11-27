@@ -9,10 +9,10 @@ import {
   ColorThemeName,
   colors,
   color,
-} from '../designs/colors';
-import { spacing, layout } from '../designs/spacing';
-import { typography } from '../designs/typography';
-import { radii } from '../designs/radii';
+} from './colors';
+import { spacing, layout } from './spacing';
+import { typography } from './typography';
+import { radii } from './radius';
 import { AppTheme, ThemeMode } from './types';
 
 export const getTheme = (
@@ -36,6 +36,6 @@ export const getTheme = (
 
 export const theme: AppTheme = getTheme('classic', 'light');
 export const darkTheme: AppTheme = getTheme('classic', 'dark');
-export { color, colors } from '../designs/colors';
+export { color, colors } from './colors';
 
 export default theme;

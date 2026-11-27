@@ -34,6 +34,7 @@ export const goldSipStyles = StyleSheet.create({
     backgroundColor: 'transparent',
   },
   scrollContainer: {
+    flexGrow: 1,
     paddingHorizontal: moderateScale(16),
     paddingBottom: verticalScale(40),
   },

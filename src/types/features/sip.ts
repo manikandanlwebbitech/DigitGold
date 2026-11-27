@@ -1,6 +1,12 @@
-export type SipFrequency = 'Daily' | 'Weekly' | 'Monthly';
+import type { SipFrequency } from '../../features/sip/models/goldSip.model';
+
+export type { SipFrequency } from '../../features/sip/models/goldSip.model';
 
 export interface GoldSipScreenProps {
-  onBack: () => void;
-  onStartSip?: (frequency: SipFrequency, amount: number) => void;
+  onBack?: () => void;
+  onStartSip?: (details?: {
+    amount: number;
+    frequency: SipFrequency;
+    cycleDate: string;
+  }) => void;
 }

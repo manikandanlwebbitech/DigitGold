@@ -155,7 +155,7 @@ export const authApi = {
   async getProfile(): Promise<AuthApiResponse> {
     try {
       const response = await transport.get<AuthApiResponse>(
-        ENDPOINTS.AUTH.LOGIN
+        ENDPOINTS.AUTH.PROFILE
       );
       return response.data;
     } catch {
@@ -169,8 +169,7 @@ export const authApi = {
   async logout(): Promise<AuthApiResponse> {
     try {
       const response = await transport.post<AuthApiResponse>(
-        ENDPOINTS.AUTH.LOGIN,
-        { action: 'logout' }
+        ENDPOINTS.AUTH.LOGOUT
       );
       return response.data;
     } catch {

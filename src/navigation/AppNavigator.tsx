@@ -13,7 +13,7 @@ import { BottomNavBar, TabKey } from '../components/BottomNavBar';
 import { INITIAL_MOCK_GOALS } from '../features/goals/screens/MyGoalsScreen';
 import { FlashScreen } from '../features/flash';
 import { backgroundImage } from '../assets';
-import { useSafeAppDispatch, useSafeAppSelector } from '../app/hook';
+import { useSafeAppDispatch, useSafeAppSelector } from '../app/store';
 import { loadUserSessionThunk, logoutThunk } from '../features/auth/store';
 import { storage } from '../services/storage/storage';
 import { secureToken } from '../services/storage/secureToken';
@@ -189,6 +189,8 @@ export const AppNavigator: React.FC = () => {
       case 'GoldHistory':
         return 'orders';
       case 'ProfileSettings':
+      case 'EditProfile':
+      case 'KycVerification':
         return 'profile';
       default:
         return 'home';
@@ -222,6 +224,7 @@ export const AppNavigator: React.FC = () => {
         source={backgroundImage}
         style={styles.bgImage}
         resizeMode="cover"
+        pointerEvents="none"
       />
 
       <View style={styles.content}>
