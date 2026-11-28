@@ -146,17 +146,19 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
           <ScrollView
             style={{ flex: 1 }}
             keyboardShouldPersistTaps="handled"
+            nestedScrollEnabled={true}
+            scrollEventThrottle={16}
+            canCancelContentTouches={true}
             contentContainerStyle={[
               authStyles.scrollContent,
               {
                 flexGrow: 1,
-                paddingBottom: insets.bottom > 0 ? insets.bottom + 8 : verticalScale(16),
-                justifyContent: 'space-between',
+                paddingBottom: insets.bottom > 0 ? insets.bottom + 20 : verticalScale(28),
               },
             ]}
             showsVerticalScrollIndicator={false}
-            bounces={false}
-            overScrollMode="never"
+            bounces={true}
+            overScrollMode="always"
           >
             {/* Top Brand Header with Logo & DigitGold Title */}
             <View style={authStyles.topSection}>

@@ -59,8 +59,12 @@ export const AboutDigitGoldScreen: React.FC<AboutDigitGoldScreenProps> = ({ onBa
           style={styles.scrollView}
           contentContainerStyle={styles.scrollContent}
           showsVerticalScrollIndicator={false}
-          bounces={false}
-          overScrollMode="never"
+          keyboardShouldPersistTaps="handled"
+          nestedScrollEnabled={true}
+          scrollEventThrottle={16}
+          canCancelContentTouches={true}
+          bounces={true}
+          overScrollMode="always"
         >
           {/* Brand Emblem & App Version */}
           <View style={styles.brandHeroCard}>
@@ -277,7 +281,7 @@ const styles = StyleSheet.create({
   scrollContent: {
     flexGrow: 1,
     paddingHorizontal: moderateScale(16),
-    paddingBottom: moderateScale(60),
+    paddingBottom: moderateScale(100),
   },
   brandHeroCard: {
     alignItems: 'center',

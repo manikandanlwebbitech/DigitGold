@@ -196,6 +196,8 @@ export function FilterPillBar<T extends string>({
   return (
     <ScrollView
       horizontal
+      nestedScrollEnabled={true}
+      keyboardShouldPersistTaps="handled"
       showsHorizontalScrollIndicator={false}
       contentContainerStyle={[tabsStyles.filterPillRow, style]}
     >

@@ -71,13 +71,15 @@ export const WeddingPlanDetailScreen: React.FC<WeddingPlanDetailScreenProps> = (
         <ScrollView
           style={{ flex: 1 }}
           keyboardShouldPersistTaps="handled"
+          nestedScrollEnabled={true}
           showsVerticalScrollIndicator={false}
-          bounces={false}
-          overScrollMode="never"
+          bounces={true}
+          overScrollMode="always"
           scrollEventThrottle={16}
+          canCancelContentTouches={true}
           contentContainerStyle={{
             flexGrow: 1,
-            paddingBottom: insets.bottom + moderateScale(100),
+            paddingBottom: insets.bottom + moderateScale(110),
           }}
         >
           {/* Progress Section */}

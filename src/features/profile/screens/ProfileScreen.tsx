@@ -92,7 +92,12 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
           style={{ flex: 1 }}
           contentContainerStyle={styles.scrollContent}
           showsVerticalScrollIndicator={false}
-          bounces={false}
+          keyboardShouldPersistTaps="handled"
+          nestedScrollEnabled={true}
+          scrollEventThrottle={16}
+          canCancelContentTouches={true}
+          bounces={true}
+          overScrollMode="always"
         >
           {/* 1. Profile Hero Card (Monogram 'MR', Camera badge, Name, Gold Club Member) */}
           <ProfileHeroCard
@@ -300,7 +305,7 @@ const styles = StyleSheet.create({
     flexGrow: 1,
     paddingHorizontal: moderateScale(16),
     paddingTop: moderateScale(6),
-    paddingBottom: moderateScale(90),
+    paddingBottom: moderateScale(120),
   },
   menuCard: {
     backgroundColor: '#FFFFFF',

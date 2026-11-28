@@ -83,10 +83,13 @@ export const PlanDetailsScreen: React.FC<PlanDetailsScreenProps> = ({
         <ScrollView
           style={{ flex: 1 }}
           keyboardShouldPersistTaps="handled"
+          nestedScrollEnabled={true}
+          scrollEventThrottle={16}
+          canCancelContentTouches={true}
+          bounces={true}
+          overScrollMode="always"
           contentContainerStyle={styles.scrollContainer}
           showsVerticalScrollIndicator={false}
-          bounces={false}
-          overScrollMode="never"
         >
           {/* 1. Hero Jewellery Image Card with Popular Badge */}
           <View style={styles.heroCard}>

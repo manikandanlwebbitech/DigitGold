@@ -124,8 +124,12 @@ export const HelpSupportScreen: React.FC<HelpSupportScreenProps> = ({ onBack }) 
           style={styles.scrollView}
           contentContainerStyle={styles.scrollContent}
           showsVerticalScrollIndicator={false}
-          bounces={false}
-          overScrollMode="never"
+          keyboardShouldPersistTaps="handled"
+          nestedScrollEnabled={true}
+          scrollEventThrottle={16}
+          canCancelContentTouches={true}
+          bounces={true}
+          overScrollMode="always"
         >
           {/* Quick Contact Cards */}
           <Text style={styles.sectionHeading}>Contact Us</Text>
@@ -176,6 +180,8 @@ export const HelpSupportScreen: React.FC<HelpSupportScreenProps> = ({ onBack }) 
           {/* Category Filter Pills */}
           <ScrollView
             horizontal
+            nestedScrollEnabled={true}
+            keyboardShouldPersistTaps="handled"
             showsHorizontalScrollIndicator={false}
             contentContainerStyle={styles.faqCategoryScroll}
           >
@@ -335,7 +341,7 @@ const styles = StyleSheet.create({
   scrollContent: {
     flexGrow: 1,
     paddingHorizontal: moderateScale(16),
-    paddingBottom: moderateScale(60),
+    paddingBottom: moderateScale(100),
   },
   sectionHeading: {
     fontSize: responsiveFontSize(15),

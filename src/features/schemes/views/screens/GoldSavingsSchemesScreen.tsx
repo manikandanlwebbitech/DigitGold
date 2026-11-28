@@ -80,9 +80,13 @@ export const GoldSavingsSchemesScreen: React.FC<GoldSavingsSchemesScreenProps> =
         <ScrollView
           style={{ flex: 1 }}
           keyboardShouldPersistTaps="handled"
+          nestedScrollEnabled={true}
+          scrollEventThrottle={16}
+          canCancelContentTouches={true}
+          bounces={true}
+          overScrollMode="always"
           contentContainerStyle={styles.scrollContainer}
           showsVerticalScrollIndicator={false}
-          bounces={false}
           refreshControl={
             <RefreshControl
               refreshing={isPlansLoading}
@@ -267,7 +271,7 @@ const styles = StyleSheet.create({
     flexGrow: 1,
     paddingHorizontal: moderateScale(16),
     paddingTop: moderateScale(4),
-    paddingBottom: moderateScale(90),
+    paddingBottom: moderateScale(120),
   },
   tabContainer: {
     flexDirection: 'row',

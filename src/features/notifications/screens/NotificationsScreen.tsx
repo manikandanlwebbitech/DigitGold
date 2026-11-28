@@ -136,8 +136,12 @@ export const NotificationsScreen: React.FC<NotificationsScreenProps> = (props) =
           style={styles.scrollView}
           contentContainerStyle={styles.scrollContent}
           showsVerticalScrollIndicator={false}
-          bounces={false}
-          overScrollMode="never"
+          keyboardShouldPersistTaps="handled"
+          nestedScrollEnabled={true}
+          scrollEventThrottle={16}
+          canCancelContentTouches={true}
+          bounces={true}
+          overScrollMode="always"
         >
           {filteredNotifications.length === 0 ? (
             <View style={styles.emptyContainer}>
@@ -279,7 +283,7 @@ const styles = StyleSheet.create({
   scrollContent: {
     flexGrow: 1,
     paddingHorizontal: moderateScale(16),
-    paddingBottom: moderateScale(60),
+    paddingBottom: moderateScale(100),
   },
   cardItem: {
     flexDirection: 'row',

@@ -78,16 +78,19 @@ export const OtpVerificationScreen: React.FC<OtpVerificationScreenProps> = ({
         <ScrollView
           style={{ flex: 1 }}
           keyboardShouldPersistTaps="handled"
+          nestedScrollEnabled={true}
+          scrollEventThrottle={16}
+          canCancelContentTouches={true}
           contentContainerStyle={[
             authStyles.scrollContent,
             {
               flexGrow: 1,
-              paddingBottom: insets.bottom > 0 ? insets.bottom + 8 : verticalScale(16),
+              paddingBottom: insets.bottom > 0 ? insets.bottom + 20 : verticalScale(28),
             },
           ]}
           showsVerticalScrollIndicator={false}
-          bounces={false}
-          overScrollMode="never"
+          bounces={true}
+          overScrollMode="always"
         >
           <View style={authStyles.innerContainer}>
             {/* Header with Back Button */}

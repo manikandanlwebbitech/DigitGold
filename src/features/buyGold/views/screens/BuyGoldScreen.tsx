@@ -83,10 +83,13 @@ export const BuyGoldScreen: React.FC<BuyGoldScreenProps> = ({
         <ScrollView
           style={{ flex: 1 }}
           keyboardShouldPersistTaps="handled"
+          nestedScrollEnabled={true}
+          scrollEventThrottle={16}
+          canCancelContentTouches={true}
+          bounces={true}
+          overScrollMode="always"
           contentContainerStyle={styles.scrollContainer}
           showsVerticalScrollIndicator={false}
-          bounces={false}
-          overScrollMode="never"
         >
           {/* 1. Live Gold Rate Pill Banner (Clean, bug-free, beautifully aligned) */}
           <LiveRatePulseBanner

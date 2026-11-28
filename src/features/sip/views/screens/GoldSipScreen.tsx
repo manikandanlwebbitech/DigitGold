@@ -70,10 +70,13 @@ export const GoldSipScreen: React.FC<GoldSipScreenProps> = ({
         <ScrollView
           style={{ flex: 1 }}
           keyboardShouldPersistTaps="handled"
+          nestedScrollEnabled={true}
+          scrollEventThrottle={16}
+          canCancelContentTouches={true}
+          bounces={true}
+          overScrollMode="always"
           contentContainerStyle={goldSipStyles.scrollContainer}
           showsVerticalScrollIndicator={false}
-          bounces={false}
-          overScrollMode="never"
         >
           {/* Live Rate Indicator Sub Badge */}
           <LiveRateSubBadge rate={liveRate} />

@@ -21,6 +21,11 @@ export const FormLayout: React.FC<FormLayoutProps> = ({
         style={styles.scroll}
         contentContainerStyle={[styles.content, contentContainerStyle]}
         keyboardShouldPersistTaps="handled"
+        nestedScrollEnabled={true}
+        scrollEventThrottle={16}
+        canCancelContentTouches={true}
+        bounces={true}
+        overScrollMode="always"
         showsVerticalScrollIndicator={false}
       >
         {children}

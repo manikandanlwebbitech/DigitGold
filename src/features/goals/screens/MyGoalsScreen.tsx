@@ -109,15 +109,17 @@ export const MyGoalsScreen: React.FC<MyGoalsScreenProps> = ({
       <ScrollView
         style={{ flex: 1 }}
         keyboardShouldPersistTaps="handled"
+        nestedScrollEnabled={true}
         showsVerticalScrollIndicator={false}
-        bounces={false}
-        overScrollMode="never"
+        bounces={true}
+        overScrollMode="always"
         scrollEventThrottle={16}
+        canCancelContentTouches={true}
         contentContainerStyle={[
           goalsStyles.scrollContent,
           {
             flexGrow: 1,
-            paddingBottom: insets.bottom + moderateScale(90),
+            paddingBottom: insets.bottom + moderateScale(110),
           },
         ]}
       >

@@ -72,7 +72,11 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({ onNavigate }) => {
         <ScrollView
           style={{ flex: 1 }}
           keyboardShouldPersistTaps="handled"
-          bounces={false}
+          nestedScrollEnabled={true}
+          scrollEventThrottle={16}
+          canCancelContentTouches={true}
+          bounces={true}
+          overScrollMode="always"
           contentContainerStyle={styles.scrollContainer}
           showsVerticalScrollIndicator={false}
           refreshControl={
@@ -155,7 +159,7 @@ const styles = StyleSheet.create({
     flexGrow: 1,
     paddingHorizontal: spacing.md,
     paddingTop: moderateScale(4),
-    paddingBottom: moderateScale(96),
+    paddingBottom: moderateScale(120),
   },
   greetingSection: {
     marginTop: moderateScale(6),

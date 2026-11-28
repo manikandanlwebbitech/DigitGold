@@ -99,7 +99,11 @@ export const EditProfileScreen: React.FC<EditProfileScreenProps> = ({
           contentContainerStyle={styles.scrollContent}
           showsVerticalScrollIndicator={false}
           keyboardShouldPersistTaps="handled"
-          bounces={false}
+          nestedScrollEnabled={true}
+          scrollEventThrottle={16}
+          canCancelContentTouches={true}
+          bounces={true}
+          overScrollMode="always"
         >
           {/* Avatar Edit Section */}
           <View style={styles.avatarSection}>
@@ -310,7 +314,7 @@ const styles = StyleSheet.create({
   scrollContent: {
     flexGrow: 1,
     paddingHorizontal: moderateScale(20),
-    paddingBottom: moderateScale(50),
+    paddingBottom: moderateScale(100),
   },
   avatarSection: {
     alignItems: 'center',

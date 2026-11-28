@@ -57,15 +57,17 @@ export const GoldHistoryScreen: React.FC<GoldHistoryScreenProps> = ({
       <ScrollView
         style={{ flex: 1 }}
         keyboardShouldPersistTaps="handled"
+        nestedScrollEnabled={true}
         showsVerticalScrollIndicator={false}
-        bounces={false}
-        overScrollMode="never"
+        bounces={true}
+        overScrollMode="always"
         scrollEventThrottle={16}
+        canCancelContentTouches={true}
         contentContainerStyle={[
           historyStyles.scrollContent,
           {
             flexGrow: 1,
-            paddingBottom: insets.bottom + moderateScale(90),
+            paddingBottom: insets.bottom + moderateScale(110),
           },
         ]}
       >

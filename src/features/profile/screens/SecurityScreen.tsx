@@ -109,8 +109,12 @@ export const SecurityScreen: React.FC<SecurityScreenProps> = ({ onBack }) => {
           style={styles.scrollView}
           contentContainerStyle={styles.scrollContent}
           showsVerticalScrollIndicator={false}
-          bounces={false}
-          overScrollMode="never"
+          keyboardShouldPersistTaps="handled"
+          nestedScrollEnabled={true}
+          scrollEventThrottle={16}
+          canCancelContentTouches={true}
+          bounces={true}
+          overScrollMode="always"
         >
           {pinSuccessMsg ? (
             <View style={styles.successBanner}>
@@ -220,6 +224,21 @@ export const SecurityScreen: React.FC<SecurityScreenProps> = ({ onBack }) => {
                 thumbColor="#FFFFFF"
               />
             </View>
+
+            <View style={styles.itemDivider} />
+
+            <View style={styles.rowBetween}>
+              <View style={styles.cardLeft}>
+                <Text style={styles.itemTitle}>Two-Factor Authentication (2FA)</Text>
+                <Text style={styles.itemSubtitle}>SMS OTP verification on every new login</Text>
+              </View>
+              <Switch
+                value={twoFactorEnabled}
+                onValueChange={setTwoFactorEnabled}
+                trackColor={{ false: '#E2E8F0', true: '#4A0E25' }}
+                thumbColor="#FFFFFF"
+              />
+            </View>
           </View>
 
           {/* Section 3: Password Lock */}
@@ -291,6 +310,28 @@ export const SecurityScreen: React.FC<SecurityScreenProps> = ({ onBack }) => {
               </View>
             )}
           </View>
+
+          {/* Section 4: Devices & Sessions */}
+          <Text style={styles.sectionTitle}>Active Device Sessions</Text>
+          <View style={styles.card}>
+            <View style={styles.deviceRow}>
+              <View style={styles.deviceIconCircle}>
+                <Icon name="check" size={moderateScale(16)} color="#059669" />
+              </View>
+              <View style={styles.cardLeft}>
+                <Text style={styles.itemTitle}>Current Active Device</Text>
+                <Text style={styles.itemSubtitle}>Samsung Galaxy S24 Ultra • Active Now</Text>
+              </View>
+            </View>
+
+            <TouchableOpacity
+              activeOpacity={0.8}
+              onPress={() => Alert.alert('Logged Out', 'Successfully logged out from all other devices.')}
+              style={styles.logoutAllBtn}
+            >
+              <Text style={styles.logoutAllBtnText}>Log Out From All Devices</Text>
+            </TouchableOpacity>
+          </View>
         </ScrollView>
       </SafeAreaView>
     </View>
@@ -346,7 +387,7 @@ const styles = StyleSheet.create({
   scrollContent: {
     flexGrow: 1,
     paddingHorizontal: moderateScale(16),
-    paddingBottom: moderateScale(60),
+    paddingBottom: moderateScale(100),
   },
   sectionTitle: {
     fontSize: responsiveFontSize(14.5),
@@ -453,6 +494,11 @@ const styles = StyleSheet.create({
   divider: {
     height: 1,
     backgroundColor: '#F1F5F9',
+    marginVertical: moderateScale(12),
+  },
+  itemDivider: {
+    height: 1,
+    backgroundColor: '#F7F2E9',
     marginVertical: moderateScale(12),
   },
   deviceRow: {

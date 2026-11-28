@@ -122,7 +122,11 @@ export const KycVerificationScreen: React.FC<KycVerificationScreenProps> = ({
           contentContainerStyle={styles.scrollContent}
           showsVerticalScrollIndicator={false}
           keyboardShouldPersistTaps="handled"
-          bounces={false}
+          nestedScrollEnabled={true}
+          scrollEventThrottle={16}
+          canCancelContentTouches={true}
+          bounces={true}
+          overScrollMode="always"
         >
           {/* TAB 1: PAN Card Section */}
           {activeTab === 'pan' && (
@@ -321,7 +325,7 @@ const styles = StyleSheet.create({
   scrollContent: {
     flexGrow: 1,
     paddingHorizontal: moderateScale(16),
-    paddingBottom: moderateScale(50),
+    paddingBottom: moderateScale(100),
   },
   tabContentBlock: {
     marginBottom: moderateScale(10),

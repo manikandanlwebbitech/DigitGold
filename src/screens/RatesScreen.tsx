@@ -98,10 +98,13 @@ export const RatesScreen: React.FC<RatesScreenProps> = ({ onBack }) => {
       <ScrollView
         style={{ flex: 1 }}
         keyboardShouldPersistTaps="handled"
+        nestedScrollEnabled={true}
+        scrollEventThrottle={16}
+        canCancelContentTouches={true}
+        bounces={true}
+        overScrollMode="always"
         contentContainerStyle={styles.scrollContent}
         showsVerticalScrollIndicator={false}
-        bounces={false}
-        overScrollMode="never"
         refreshControl={
           <RefreshControl
             refreshing={refreshing}

@@ -107,14 +107,17 @@ export const AddGoalScreen: React.FC<AddGoalScreenProps> = ({
       <ScrollView
         style={{ flex: 1 }}
         keyboardShouldPersistTaps="handled"
+        nestedScrollEnabled={true}
         showsVerticalScrollIndicator={false}
-        bounces={false}
-        overScrollMode="never"
+        bounces={true}
+        overScrollMode="always"
+        scrollEventThrottle={16}
+        canCancelContentTouches={true}
         contentContainerStyle={{
           flexGrow: 1,
           paddingHorizontal: moderateScale(20),
           paddingTop: moderateScale(16),
-          paddingBottom: insets.bottom + moderateScale(100),
+          paddingBottom: insets.bottom + moderateScale(110),
         }}
       >
         {/* Step 1: Select Category */}
